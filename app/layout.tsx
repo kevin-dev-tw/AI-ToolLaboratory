@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { Outfit, Onest } from 'next/font/google';
+import localFont from 'next/font/local';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -10,16 +10,16 @@ import BackToTop from '@/components/BackToTop';
 import WelcomeDialog from '@/components/WelcomeDialog';
 import './globals.css';
 
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
+const outfit = localFont({
+  src: '../public/fonts/outfit-latin.woff2',
+  weight: '100 900',
   variable: '--font-outfit',
   display: 'swap',
 });
 
-const onest = Onest({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const onest = localFont({
+  src: '../public/fonts/onest-latin.woff2',
+  weight: '100 900',
   variable: '--font-onest',
   display: 'swap',
 });

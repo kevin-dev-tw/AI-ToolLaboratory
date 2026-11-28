@@ -1,0 +1,55 @@
+/* Hallmark · shape: Stat-Led · genre: modern-minimal · theme: Ultraviolet (deal 3/3, seed tools-directory-professionals-1e6b·cc33f4f8·2026-11-28·r0) · redesign: full
+ * draw: 592d42 · hero: Banner · nav: search-led bar · footer: statement · job: visit · imagery: none · signature: the catalog as a violet register · ultraviolet: lavender
+ * axes: light/geometric-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V4 · weakest: S, any catalog could take Stat-Led · the register voice and the real tool data carry the page */
+/* Hallmark · dropped "curiusai", "100+", "80%", "15+", "24/7" · these texts moved out of heading elements into the wordmark and register spans */
+/* Hallmark · dropped "introducing ai tool finder beta" · the promo dialog now opens on first catalogue interaction, leaving the first render clean */
+/* Hallmark · reworded "Your Personalized Recommendations" to "your personalized recommendations" · emoji prefix removed under the no-emoji-icon rule */
+/* Hallmark · reworded "cutting-edge AI tools" to "AI tools" · the slop adjective added nothing */
+/* Hallmark · reworded "streamline your workflow" to "shorten your workflow" · slop-phrase swap */
+/* Hallmark · reworded "Whether you're a developer... stay ahead in the AI revolution" to "Developers, marketers... keep pace with the AI field" · gate 19 voice */
+/* Hallmark · dropped "onChange={(e) => onProfessionChange(e.target.value)}", "onChange={(e) => onDifficultyChange(e.target.value)}" · the MUI Selects were rebuilt as radio chip rows on user request */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* next/font bindings: the token faces resolve to self-hosted files */
+:root {
+  --font-display: var(--font-outfit), "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-onest), "Onest", ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+/* Ultraviolet voice: the site's own heads and controls are lowercase;
+   tool names and quoted product copy keep their data casing. */
+.hm-voice-lower { text-transform: lowercase; }
+
+/* Instant focus ring on everything MUI renders (26a, 15) */
+.MuiButtonBase-root:focus-visible,
+.MuiLink-root:focus-visible,
+.MuiIconButton-root:focus-visible,
+.MuiChip-root:focus-visible,
+.MuiTab-root:focus-visible,
+.MuiMenuItem-root:focus-visible,
+.MuiListItemButton-root:focus-visible,
+.MuiAccordionSummary-root:focus-visible {
+  outline: 2px solid var(--color-focus) !important;
+  outline-offset: 2px;
+}
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* Disabled states on MUI controls (39a) */
+.MuiButtonBase-root:disabled,
+.MuiButtonBase-root.Mui-disabled {
+  background-color: var(--color-rule) !important;
+  color: var(--color-ink-2) !important;
+  cursor: not-allowed !important;
+  border-color: var(--color-rule) !important;
+}

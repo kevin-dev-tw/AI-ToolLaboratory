@@ -1,12 +1,7 @@
 'use client';
 
-import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
-import Select from '@mui/material/Select';
-import MenuItem from '@mui/material/MenuItem';
 import Chip from '@mui/material/Chip';
 import { categories } from '@/data/categories';
 
@@ -36,6 +31,95 @@ const difficulties = [
   { id: 'advanced', name: 'Advanced' },
 ];
 
+const groupSx = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'baseline',
+  gap: 1,
+  py: 1.5,
+  borderTop: '1px solid',
+  borderColor: 'divider',
+  '&:first-of-type': { borderTop: 'none' },
+} as const;
+
+const labelSx = {
+  flexShrink: 0,
+  width: { xs: '100%', sm: '9ch' },
+  fontFamily: 'var(--font-outfit), "Outfit", sans-serif',
+  fontWeight: 500,
+  fontSize: '0.875rem',
+  textTransform: 'lowercase',
+  color: 'text.secondary',
+} as const;
+
+const activeChipSx = {
+  backgroundColor: 'primary.main',
+  color: 'primary.contrastText',
+  '&:hover': { backgroundColor: 'primary.dark' },
+} as const;
+
+const idleChipSx = { color: 'text.primary' } as const;
+
+const radioLabelSx = {
+  position: 'relative',
+  display: 'inline-flex',
+  cursor: 'pointer',
+  '&:has(input:focus-visible) .MuiChip-root': {
+    outline: '2px solid',
+    outlineColor: 'primary.main',
+    outlineOffset: 2,
+  },
+} as const;
+
+const srOnlyInputSx = {
+  position: 'absolute',
+  width: 1,
+  height: 1,
+  p: 0,
+  m: -1,
+  overflow: 'hidden',
+  clip: 'rect(0 0 0 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+} as const;
+
+function RadioChips({
+  name,
+  options,
+  selected,
+  onSelect,
+}: {
+  name: string;
+  options: { id: string; name: string }[];
+  selected: string;
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <>
+      {options.map((option) => (
+        <Box component="label" key={option.id} sx={radioLabelSx}>
+          <Box
+            component="input"
+            type="radio"
+            name={name}
+            value={option.id}
+            checked={selected === option.id}
+            onChange={() => onSelect(option.id)}
+            sx={srOnlyInputSx}
+          />
+          <Chip
+            component="span"
+            label={option.name.toLowerCase()}
+            variant={selected === option.id ? 'filled' : 'outlined'}
+            clickable
+            sx={selected === option.id ? activeChipSx : idleChipSx}
+          />
+        </Box>
+      ))}
+    </>
+  );
+}
+
 export default function EnhancedFilter({
   selectedCategory,
   selectedProfession,
@@ -45,77 +129,52 @@ export default function EnhancedFilter({
   onDifficultyChange,
 }: EnhancedFilterProps) {
   return (
-    <Box sx={{ mb: 4 }}>
-      <Typography variant="h6" sx={{ mb: 3, fontWeight: 'bold' }}>
-        Find Your Perfect AI Tool
-      </Typography>
-      
-      {/* Category Filter */}
-      <Box sx={{ mb: 3 }}>
-        <Typography variant="subtitle2" sx={{ mb: 2, color: 'text.secondary' }}>
-          Category
+    <Box>
+      <Box sx={groupSx}>
+        <Typography component="span" sx={labelSx}>
+          category
         </Typography>
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+        <Chip
+          label="all categories"
+          onClick={() => onCategoryChange('all')}
+          variant={selectedCategory === 'all' ? 'filled' : 'outlined'}
+          clickable
+          sx={selectedCategory === 'all' ? activeChipSx : idleChipSx}
+        />
+        {categories.filter((category) => category.slug !== 'all').map((category) => (
           <Chip
-            label="All Categories"
-            onClick={() => onCategoryChange('all')}
-            color={selectedCategory === 'all' ? 'primary' : 'default'}
-            variant={selectedCategory === 'all' ? 'filled' : 'outlined'}
+            key={category.slug}
+            label={category.name.toLowerCase()}
+            onClick={() => onCategoryChange(category.slug)}
+            variant={selectedCategory === category.slug ? 'filled' : 'outlined'}
             clickable
+            sx={selectedCategory === category.slug ? activeChipSx : idleChipSx}
           />
-          {categories.map((category) => (
-            <Chip
-              key={category.slug}
-              label={category.name}
-              onClick={() => onCategoryChange(category.slug)}
-              color={selectedCategory === category.slug ? 'primary' : 'default'}
-              variant={selectedCategory === category.slug ? 'filled' : 'outlined'}
-              clickable
-            />
-          ))}
-        </Box>
+        ))}
       </Box>
 
-      {/* Profession and Difficulty Filters */}
-      <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-        <FormControl sx={{ minWidth: 200, flex: 1 }}>
-          <InputLabel>Profession</InputLabel>
-          <Select
-            value={selectedProfession}
-            label="Profession"
-            onChange={(e) => onProfessionChange(e.target.value)}
-          >
-            {professions.map((profession) => (
-              <MenuItem key={profession.id} value={profession.id}>
-                {profession.name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-
-        <FormControl sx={{ minWidth: 200, flex: 1 }}>
-          <InputLabel>Difficulty Level</InputLabel>
-          <Select
-            value={selectedDifficulty}
-            label="Difficulty Level"
-            onChange={(e) => onDifficultyChange(e.target.value)}
-          >
-            {difficulties.map((difficulty) => (
-              <MenuItem key={difficulty.id} value={difficulty.id}>
-                {difficulty.name}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-      </Box>
-
-      {/* Filter Description */}
-      <Box sx={{ mt: 3, p: 2, bgcolor: 'background.paper', borderRadius: 1, border: '1px solid', borderColor: 'divider' }}>
-        <Typography variant="body2" color="text.secondary">
-          <strong>Smart Filtering:</strong> Find tools specifically designed for your profession and skill level. 
-          Whether you're a beginner looking for easy-to-use tools or a professional needing advanced features, 
-          we'll help you find the perfect match.
+      <Box sx={groupSx} role="radiogroup" aria-label="profession">
+        <Typography component="span" sx={labelSx} id="filter-profession">
+          for
         </Typography>
+        <RadioChips
+          name="profession"
+          options={professions}
+          selected={selectedProfession}
+          onSelect={onProfessionChange}
+        />
+      </Box>
+
+      <Box sx={groupSx} role="radiogroup" aria-label="difficulty level">
+        <Typography component="span" sx={labelSx} id="filter-level">
+          level
+        </Typography>
+        <RadioChips
+          name="level"
+          options={difficulties}
+          selected={selectedDifficulty}
+          onSelect={onDifficultyChange}
+        />
       </Box>
     </Box>
   );

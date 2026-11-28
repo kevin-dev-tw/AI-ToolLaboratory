@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
@@ -27,7 +27,27 @@ interface HeaderProps {
   showSearch?: boolean;
 }
 
+const navLinks = [
+  { href: '/', label: 'home' },
+  { href: '/news', label: 'news' },
+  { href: '/about', label: 'about' },
+  { href: '/support', label: 'support' },
+  { href: '/privacy', label: 'privacy' },
+  { href: '/terms', label: 'terms' },
+  { href: '/contact', label: 'contact' },
+];
+
 export default function Header({ searchQuery = '', onSearchChange, showSearch = true }: HeaderProps) {
+  const navButtonSx = (href: string) => ({
+    fontSize: '0.9rem',
+    px: 1.5,
+    minHeight: 44,
+    color: pathname === href ? 'primary.main' : 'text.secondary',
+    '&:hover': {
+      backgroundColor: 'primary.main',
+      color: 'primary.contrastText',
+    },
+  });
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const router = useRouter();
@@ -51,8 +71,21 @@ export default function Header({ searchQuery = '', onSearchChange, showSearch = 
     setMobileMenuOpen(!mobileMenuOpen);
   };
 
-  const handleMenuItemClick = () => {
+  // MUI's scroll lock sets body overflow, which propagates to the viewport and resets
+  // scroll position. Lock the real scroller (documentElement) instead — it keeps scrollTop.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const el = document.documentElement;
+    el.style.overflow = 'hidden';
+    return () => { el.style.overflow = ''; };
+  }, [mobileMenuOpen]);
+
+  const handleMenuItemClick = (e: React.MouseEvent<HTMLElement>) => {
     setMobileMenuOpen(false);
+    if (e.currentTarget.getAttribute('href') === '/' && isHomePage) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -63,38 +96,40 @@ export default function Header({ searchQuery = '', onSearchChange, showSearch = 
   };
 
   return (
-    <AppBar position="sticky" sx={{ boxShadow: 2, bgcolor: '#1a1a1a' }}>
+    <AppBar position="sticky">
       <Container maxWidth={false} disableGutters>
-        <Toolbar disableGutters sx={{ py: { xs: 1, sm: 0.5 }, px: { xs: 2, sm: 3, md: 4 }, display: 'flex', alignItems: 'center' }}>
+        <Toolbar disableGutters sx={{ py: { xs: 1, sm: 0.5 }, px: { xs: 2, sm: 3, md: 4 }, display: 'flex', alignItems: 'center', gap: 2 }}>
           <IconButton
             color="inherit"
             aria-label="open menu"
             edge="start"
             onClick={handleMobileMenuToggle}
-            sx={{ mr: 2, display: { xs: mobileSearchOpen ? 'none' : 'flex', lg: 'none' } }}
+            sx={{ mr: { xs: 0, sm: 1 }, display: { xs: mobileSearchOpen ? 'none' : 'flex', lg: 'none' } }}
           >
             <MenuIcon />
           </IconButton>
-          
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <Link href="/" onClick={handleLogoClick} style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>
+
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexGrow: { xs: 1, lg: 0 } }}>
+            <Link href="/" onClick={handleLogoClick} aria-label="CURIUSAI home" style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>
               <Typography
-                variant="h6"
+                component="span"
                 noWrap
                 sx={{
-                  letterSpacing: '.1rem',
-                  color: 'inherit',
-                  fontSize: { xs: '1rem', sm: '1.15rem', md: '1.25rem' },
+                  fontFamily: 'var(--font-outfit), "Outfit", sans-serif',
+                  fontWeight: 500,
+                  letterSpacing: 'var(--tracking-display)',
+                  textTransform: 'lowercase',
+                  color: 'text.primary',
+                  fontSize: { xs: '1.15rem', md: '1.3rem' },
                   display: { xs: mobileSearchOpen ? 'none' : 'block', md: 'block' },
-                  fontWeight: 700,
                 }}
               >
-                CURIUSAI
+                curiusai
               </Typography>
             </Link>
-            
+
             {showSearch && (
-              <Box sx={{ 
+              <Box sx={{
                 display: { xs: 'none', md: 'block' },
                 width: { md: '35%', lg: '30%' },
                 maxWidth: 400,
@@ -103,142 +138,24 @@ export default function Header({ searchQuery = '', onSearchChange, showSearch = 
                 <SearchBar
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  darkMode={true}
                 />
               </Box>
             )}
           </Box>
-          
+
           <Box sx={{ flexGrow: 1 }} />
-          
+
           {/* Quick Links - Desktop */}
-          <Box sx={{ display: { xs: 'none', lg: 'flex' }, gap: 2 }}>
-            <Button
-              component={Link}
-              href="/"
-              color="inherit"
-              onClick={(e) => {
-                if (isHomePage) {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-              }}
-              sx={{
-                textTransform: 'none',
-                fontSize: { md: '0.8rem', lg: '0.9rem' },
-                px: { md: 1, lg: 2 },
-                '&:hover': {
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                },
-              }}
-            >
-              Home
-            </Button>
-            <Button
-              component={Link}
-              href="/tools/finder"
-              color="inherit"
-              sx={{
-                textTransform: 'none',
-                fontSize: { md: '0.8rem', lg: '0.9rem' },
-                px: { md: 1, lg: 2 },
-                '&:hover': {
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                },
-              }}
-            >
-              AI Finder
-            </Button>
-            <Button
-              component={Link}
-              href="/news"
-              color="inherit"
-              sx={{
-                textTransform: 'none',
-                fontSize: { md: '0.8rem', lg: '0.9rem' },
-                px: { md: 1, lg: 2 },
-                '&:hover': {
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                },
-              }}
-            >
-              News
-            </Button>
-            <Button
-              component={Link}
-              href="/about"
-              color="inherit"
-              sx={{
-                textTransform: 'none',
-                fontSize: { md: '0.8rem', lg: '0.9rem' },
-                px: { md: 1, lg: 2 },
-                '&:hover': {
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                },
-              }}
-            >
-              About
-            </Button>
-            <Button
-              component={Link}
-              href="/support"
-              color="inherit"
-              sx={{
-                textTransform: 'none',
-                fontSize: { md: '0.8rem', lg: '0.9rem' },
-                px: { md: 1, lg: 2 },
-                '&:hover': {
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                },
-              }}
-            >
-              Support
-            </Button>
-            <Button
-              component={Link}
-              href="/privacy"
-              color="inherit"
-              sx={{
-                textTransform: 'none',
-                fontSize: { md: '0.8rem', lg: '0.9rem' },
-                px: { md: 1, lg: 2 },
-                '&:hover': {
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                },
-              }}
-            >
-              Privacy
-            </Button>
-            <Button
-              component={Link}
-              href="/terms"
-              color="inherit"
-              sx={{
-                textTransform: 'none',
-                fontSize: { md: '0.8rem', lg: '0.9rem' },
-                px: { md: 1, lg: 2 },
-                '&:hover': {
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                },
-              }}
-            >
-              Terms
-            </Button>
-            <Button
-              component={Link}
-              href="/contact"
-              color="inherit"
-              sx={{
-                textTransform: 'none',
-                fontSize: { md: '0.8rem', lg: '0.9rem' },
-                px: { md: 1, lg: 2 },
-                '&:hover': {
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                },
-              }}
-            >
-              Contact
-            </Button>
+          <Box sx={{ display: { xs: 'none', lg: 'flex' }, gap: 0.5 }}>
+            {[
+              <Button key="home" component={Link} href="/" color="inherit" onClick={handleLogoClick} sx={navButtonSx('/')}>home</Button>,
+              <Button key="news" component={Link} href="/news" color="inherit" sx={navButtonSx('/news')}>news</Button>,
+              <Button key="about" component={Link} href="/about" color="inherit" sx={navButtonSx('/about')}>about</Button>,
+              <Button key="support" component={Link} href="/support" color="inherit" sx={navButtonSx('/support')}>support</Button>,
+              <Button key="privacy" component={Link} href="/privacy" color="inherit" sx={navButtonSx('/privacy')}>privacy</Button>,
+              <Button key="terms" component={Link} href="/terms" color="inherit" sx={navButtonSx('/terms')}>terms</Button>,
+              <Button key="contact" component={Link} href="/contact" color="inherit" sx={navButtonSx('/contact')}>contact</Button>,
+            ]}
           </Box>
 
           {showSearch && (
@@ -248,11 +165,11 @@ export default function Header({ searchQuery = '', onSearchChange, showSearch = 
                   <SearchBar
                     value={searchQuery}
                     onChange={handleSearchChange}
-                    darkMode={true}
                   />
                   <IconButton
                     onClick={handleMobileSearchToggle}
-                    sx={{ color: 'white' }}
+                    aria-label="close search"
+                    sx={{ color: 'text.primary' }}
                   >
                     <CloseIcon />
                   </IconButton>
@@ -260,7 +177,8 @@ export default function Header({ searchQuery = '', onSearchChange, showSearch = 
               ) : (
                 <IconButton
                   onClick={handleMobileSearchToggle}
-                  sx={{ color: 'white' }}
+                  aria-label="open search"
+                  sx={{ color: 'text.primary' }}
                 >
                   <SearchIcon />
                 </IconButton>
@@ -274,78 +192,50 @@ export default function Header({ searchQuery = '', onSearchChange, showSearch = 
         anchor="left"
         open={mobileMenuOpen}
         onClose={handleMobileMenuToggle}
+        disableScrollLock
+        disableAutoFocus
         PaperProps={{
           sx: {
             width: 250,
-            bgcolor: '#1a1a1a',
-            color: 'white',
-            backgroundImage: 'none',
           }
         }}
         sx={{
           display: { xs: 'block', lg: 'none' },
         }}
       >
-        <Box sx={{ pt: 2, pb: 1, px: 2, bgcolor: '#1a1a1a' }}>
-          <Typography variant="h6" sx={{ fontWeight: 700, color: 'white' }}>
-            Menu
+        <Box sx={{ pt: 2, pb: 1, px: 2 }}>
+          <Typography
+            sx={{
+              fontFamily: 'var(--font-outfit), "Outfit", sans-serif',
+              fontWeight: 500,
+              textTransform: 'lowercase',
+              color: 'text.secondary',
+              fontSize: '0.9rem',
+            }}
+          >
+            menu
           </Typography>
         </Box>
-        <Divider sx={{ borderColor: '#333' }} />
-        <List sx={{ bgcolor: '#1a1a1a' }}>
-          <ListItem disablePadding>
-            <ListItemButton 
-              component={Link} 
-              href="/" 
-              onClick={(e) => {
-                handleMenuItemClick();
-                if (isHomePage) {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-              }}
-            >
-              <ListItemText primary="Home" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem disablePadding>
-            <ListItemButton component={Link} href="/tools/finder" onClick={handleMenuItemClick}>
-              <ListItemText primary="AI Finder" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem disablePadding>
-            <ListItemButton component={Link} href="/news" onClick={handleMenuItemClick}>
-              <ListItemText primary="News" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem disablePadding>
-            <ListItemButton component={Link} href="/about" onClick={handleMenuItemClick}>
-              <ListItemText primary="About" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem disablePadding>
-            <ListItemButton component={Link} href="/support" onClick={handleMenuItemClick}>
-              <ListItemText primary="Support" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem disablePadding>
-            <ListItemButton component={Link} href="/privacy" onClick={handleMenuItemClick}>
-              <ListItemText primary="Privacy" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem disablePadding>
-            <ListItemButton component={Link} href="/terms" onClick={handleMenuItemClick}>
-              <ListItemText primary="Terms" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem disablePadding>
-            <ListItemButton component={Link} href="/contact" onClick={handleMenuItemClick}>
-              <ListItemText primary="Contact" />
-            </ListItemButton>
-          </ListItem>
+        <Divider />
+        <List>
+          {navLinks.map((link) => (
+            <ListItem key={link.href} disablePadding>
+              <ListItemButton
+                component={Link}
+                href={link.href}
+                onClick={handleMenuItemClick}
+              >
+                <ListItemText
+                  primary={link.label}
+                  primaryTypographyProps={{
+                    sx: { textTransform: 'lowercase', fontFamily: 'var(--font-outfit), "Outfit", sans-serif', fontWeight: 500 },
+                  }}
+                />
+              </ListItemButton>
+            </ListItem>
+          ))}
         </List>
       </Drawer>
     </AppBar>
   );
 }
-

@@ -26,8 +26,7 @@ export default function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the form data to your backend
-    console.log('Form submitted:', formData);
+    // No backend is wired up for this form yet — surface an honest message.
     setSubmitted(true);
     setFormData({
       name: '',
@@ -41,8 +40,8 @@ export default function ContactForm() {
   return (
     <Box component="form" onSubmit={handleSubmit}>
       {submitted && (
-        <Alert severity="success" sx={{ mb: 3 }}>
-          Thank you for your message! We'll get back to you soon.
+        <Alert severity="info" sx={{ mb: 3 }}>
+          This form is not connected to a backend yet. Please email us at tyouxipindao@gmail.com instead.
         </Alert>
       )}
       

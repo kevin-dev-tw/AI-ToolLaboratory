@@ -1,7 +1,6 @@
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -66,28 +65,25 @@ export default function NewsPage() {
   return (
     <>
       <Header showSearch={false} />
-      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 8 }, px: { xs: 2, sm: 3 } }}>
-        <Box sx={{ mb: 6, textAlign: 'center' }}>
-          <Typography variant="h3" component="h1" gutterBottom>
-            CURIUSAI News
+      <Container maxWidth={false} disableGutters sx={{ maxWidth: 'var(--container)', mx: 'auto', px: 'var(--gutter)', py: { xs: 4, md: 8 } }}>
+        <Box sx={{ mb: 'var(--space-2xl)' }}>
+          <Typography variant="h1" component="h1" sx={{ fontSize: { xs: '2.5rem', md: '3.75rem' }, mb: 1 }}>
+            news
           </Typography>
-          <Typography variant="subtitle1" color="text.secondary" sx={{ maxWidth: 600, mx: 'auto' }}>
-            Stay updated with the latest AI tools, trends, and insights. Explore our curated articles to enhance your AI knowledge.
+          <Typography variant="subtitle1" color="text.secondary" sx={{ maxWidth: '52ch' }}>
+            the latest ai tools, trends and insights from the laboratory
           </Typography>
         </Box>
 
-        <Grid container spacing={4}>
+        <Grid container spacing={3}>
           {articles.map((article) => (
-            <Grid item xs={12} md={6} lg={4} key={article.id}>
-              <Card 
-                sx={{ 
-                  height: '100%', 
-                  display: 'flex', 
+            <Grid item xs={12} md={6} lg={4} key={article.id} sx={{ minWidth: 0 }}>
+              <Card
+                sx={{
+                  height: '100%',
+                  display: 'flex',
                   flexDirection: 'column',
-                  transition: 'box-shadow 0.2s',
-                  '&:hover': {
-                    boxShadow: 4,
-                  },
+                  overflow: 'hidden',
                 }}
               >
                 <CardMedia
@@ -95,39 +91,42 @@ export default function NewsPage() {
                   height="200"
                   image={article.image}
                   alt={article.title}
+                  loading="lazy"
                   sx={{
                     objectFit: 'cover',
+                    aspectRatio: '16 / 9',
+                    height: 'auto',
                   }}
                 />
-                <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+                <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', p: 3 }}>
                   <Box sx={{ mb: 2 }}>
-                    <Chip 
-                      label={article.category} 
-                      size="small" 
-                      color="primary" 
-                      sx={{ mb: 1 }}
+                    <Chip
+                      label={article.category}
+                      size="small"
+                      variant="outlined"
+                      sx={{ color: 'text.secondary' }}
                     />
                   </Box>
-                  
-                  <Typography variant="h6" component="h2" gutterBottom>
+
+                  <Typography variant="h3" component="h2" gutterBottom sx={{ fontSize: 'var(--text-title)', textTransform: 'none' }}>
                     {article.title}
                   </Typography>
-                  
+
                   <Typography variant="body2" color="text.secondary" paragraph sx={{ flexGrow: 1 }}>
                     {article.excerpt}
                   </Typography>
-                  
-                  <Typography variant="caption" color="text.secondary" sx={{ mb: 1, display: 'block' }}>
+
+                  <Typography variant="caption" color="text.secondary" sx={{ mb: 2, display: 'block' }}>
                     Photo by Unsplash
                   </Typography>
-                  
+
                   <Button
                     component={Link}
                     href={`/news/${article.slug}`}
                     variant="outlined"
                     fullWidth
                   >
-                    Read More
+                    read more
                   </Button>
                 </CardContent>
               </Card>
@@ -135,12 +134,12 @@ export default function NewsPage() {
           ))}
         </Grid>
 
-        <Box sx={{ mt: 6, p: 4, bgcolor: 'grey.50', borderRadius: 2, textAlign: 'center' }}>
-          <Typography variant="h5" gutterBottom>
-            Stay Curious
+        <Box sx={{ mt: 8, p: { xs: 3, md: 5 }, bgcolor: 'grey.200', borderRadius: 4 }}>
+          <Typography variant="h3" gutterBottom sx={{ textTransform: 'lowercase' }}>
+            stay curious
           </Typography>
-          <Typography variant="body1" color="text.secondary" paragraph>
-            More articles coming soon. Check back regularly for the latest AI tool updates, reviews, and insights.
+          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: '52ch' }}>
+            more articles coming soon. check back for the latest ai tool updates, reviews and insights.
           </Typography>
         </Box>
       </Container>

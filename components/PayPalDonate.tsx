@@ -130,8 +130,8 @@ const amountOptions = ['5', '10', '25', '50', '100', 'custom'];
   return (
     <StyledCard sx={{ maxWidth: 400, mx: 'auto' }}>
       <CardContent sx={{ textAlign: 'center', py: 4 }}>
-        <Typography variant="h5" sx={{ mb: 2, fontWeight: 'bold' }}>
-          <span role="img" aria-label="heart"> Support CURIUSAI</span>
+        <Typography variant="h5" sx={{ mb: 2, fontWeight: 500, textTransform: 'lowercase' }}>
+          support curiusai
         </Typography>
         <Typography variant="body2" sx={{ mb: 3, color: 'text.secondary' }}>
           Your support helps us maintain and improve this AI tools platform.
@@ -146,10 +146,10 @@ const amountOptions = ['5', '10', '25', '50', '100', 'custom'];
             sx={{
               color: 'text.primary',
               '& .MuiOutlinedInput-notchedOutline': {
-                borderColor: '#ccc',
+                borderColor: 'grey.400',
               },
               '&:hover .MuiOutlinedInput-notchedOutline': {
-                borderColor: '#999',
+                borderColor: 'grey.600',
               },
               '& .MuiSvgIcon-root': {
                 color: 'text.secondary',
@@ -174,10 +174,10 @@ const amountOptions = ['5', '10', '25', '50', '100', 'custom'];
             sx={{
               mb: 3,
               '& .MuiOutlinedInput-notchedOutline': {
-                borderColor: '#ccc',
+                borderColor: 'grey.400',
               },
               '&:hover .MuiOutlinedInput-notchedOutline': {
-                borderColor: '#999',
+                borderColor: 'grey.600',
               },
               '& .MuiInputLabel-root': {
                 color: 'text.secondary',
@@ -206,7 +206,7 @@ const amountOptions = ['5', '10', '25', '50', '100', 'custom'];
         >
           {!paypalLoaded && (
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              Loading payment options...
+              Loading payment options…
             </Typography>
           )}
         </Box>

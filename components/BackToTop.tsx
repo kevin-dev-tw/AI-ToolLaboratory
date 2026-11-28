@@ -45,11 +45,15 @@ export default function BackToTop() {
           right: 16,
           zIndex: 1000,
           opacity: visible ? 1 : 0,
-          transition: 'opacity 0.3s ease-in-out',
-          backgroundColor: '#000',
-          color: '#fff',
+          transition: 'opacity 220ms cubic-bezier(0.16, 1, 0.3, 1)',
+          backgroundColor: 'secondary.dark',
+          color: 'primary.contrastText',
+          boxShadow: 'none',
+          border: '1.5px solid',
+          borderColor: 'secondary.dark',
           '&:hover': {
-            backgroundColor: '#333',
+            backgroundColor: 'secondary.main',
+            boxShadow: 'none',
           },
         }}
       >

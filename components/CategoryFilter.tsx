@@ -114,7 +114,7 @@ export default function CategoryFilter({ selectedCategory, onSelectCategory }: C
               top: 0,
               bottom: 0,
               width: '20px',
-              background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.9))',
+              background: 'linear-gradient(to right, transparent, var(--color-paper))',
               pointerEvents: 'none',
             },
           }),
@@ -134,7 +134,7 @@ export default function CategoryFilter({ selectedCategory, onSelectCategory }: C
                 backgroundColor: selectedCategory === category.slug 
                   ? 'primary.dark' 
                   : 'primary.main',
-                color: 'white',
+                color: 'primary.contrastText',
               },
             }}
           />

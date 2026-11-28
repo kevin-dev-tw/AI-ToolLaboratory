@@ -7,7 +7,6 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardActionArea from '@mui/material/CardActionArea';
 import Grid from '@mui/material/Grid';
-import Chip from '@mui/material/Chip';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 interface Option {
@@ -58,33 +57,34 @@ export default function QuestionStep({
     return value === optionValue;
   };
 
-  const canProceed = multiple 
-    ? (value as string[]).length > 0 
+  const canProceed = multiple
+    ? (value as string[]).length > 0
     : value !== '';
 
   return (
     <Box>
-      <Typography variant="h5" component="h2" gutterBottom align="center" sx={{ mb: 1 }}>
+      <Typography variant="h5" component="h2" gutterBottom sx={{ mb: 1, textTransform: 'lowercase' }}>
         {question}
       </Typography>
-      
+
       {description && (
-        <Typography variant="body2" color="text.secondary" align="center" sx={{ mb: 4 }}>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 4 }}>
           {description}
         </Typography>
       )}
 
       <Grid container spacing={2} sx={{ mb: 4 }}>
         {options.map((option) => (
-          <Grid item xs={12} sm={6} key={option.value}>
+          <Grid item xs={12} sm={6} key={option.value} sx={{ minWidth: 0 }}>
             <Card
               sx={{
-                border: 2,
-                borderColor: isSelected(option.value) ? 'primary.main' : 'transparent',
-                transition: 'all 0.2s',
+                border: '1.5px solid',
+                borderColor: isSelected(option.value) ? 'primary.main' : 'divider',
+                transition:
+                  'border-color 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms cubic-bezier(0.16, 1, 0.3, 1)',
                 '&:hover': {
-                  borderColor: 'primary.light',
-                  backgroundColor: 'rgba(66, 165, 245, 0.15)', // Light blue 15% opacity
+                  borderColor: 'primary.main',
+                  backgroundColor: 'grey.200',
                 },
               }}
             >
@@ -101,11 +101,11 @@ export default function QuestionStep({
                       }}
                     />
                   )}
-                  
+
                   <Typography variant="h6" component="div" sx={{ mb: 1 }}>
                     {option.label}
                   </Typography>
-                  
+
                   {option.description && (
                     <Typography variant="body2" color="text.secondary">
                       {option.description}
@@ -126,16 +126,16 @@ export default function QuestionStep({
           variant="outlined"
           size="large"
         >
-          Back
+          back
         </Button>
-        
+
         <Button
           onClick={onNext}
           disabled={!canProceed}
           variant="contained"
           size="large"
         >
-          Next
+          next
         </Button>
       </Box>
     </Box>

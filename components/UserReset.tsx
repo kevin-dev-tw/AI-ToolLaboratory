@@ -40,7 +40,9 @@ export default function UserReset() {
             backgroundColor: 'background.paper',
             borderColor: 'divider',
             '&:hover': {
-              backgroundColor: 'grey.50',
+              backgroundColor: 'primary.main',
+              color: 'primary.contrastText',
+              borderColor: 'primary.main',
             }
           }}
         >
@@ -55,22 +57,22 @@ export default function UserReset() {
           <Typography variant="body1" sx={{ mb: 2 }}>
             This will reset all your personalized settings:
           </Typography>
-          <Box sx={{ pl: 2 }}>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-              • Your profession and experience level
+          <Box component="ul" sx={{ pl: 2.5, m: 0 }}>
+            <Typography component="li" variant="body2" color="text.secondary" sx={{ mb: 1, display: 'list-item' }}>
+              Your profession and experience level
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-              • Your goals and preferences
+            <Typography component="li" variant="body2" color="text.secondary" sx={{ mb: 1, display: 'list-item' }}>
+              Your goals and preferences
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-              • Recently viewed tools
+            <Typography component="li" variant="body2" color="text.secondary" sx={{ mb: 1, display: 'list-item' }}>
+              Recently viewed tools
             </Typography>
-            <Typography variant="body2" color="text.secondary">
-              • Favorite tools
+            <Typography component="li" variant="body2" color="text.secondary" sx={{ display: 'list-item' }}>
+              Favorite tools
             </Typography>
           </Box>
-          <Typography variant="body2" sx={{ mt: 2, color: 'warning.main' }}>
-            You'll need to go through the setup process again.
+          <Typography variant="body2" sx={{ mt: 2, color: 'text.secondary' }}>
+            You’ll need to go through the setup process again.
           </Typography>
         </DialogContent>
         <DialogActions>

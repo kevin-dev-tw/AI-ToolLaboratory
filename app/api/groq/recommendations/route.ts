@@ -44,7 +44,7 @@ Keep your response concise, friendly, and actionable.`;
           content: prompt,
         },
       ],
-      model: 'llama-3.1-8b-instant',
+      model: 'openai/gpt-oss-120b',
       temperature: 1,
       max_tokens: 1024,
       top_p: 1,

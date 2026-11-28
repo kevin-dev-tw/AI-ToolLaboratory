@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
@@ -18,40 +17,34 @@ interface FeatureDialogProps {
 
 export default function FeatureDialog({ open, onClose }: FeatureDialogProps) {
   return (
-    <Dialog 
-      open={open} 
+    <Dialog
+      open={open}
       onClose={onClose}
       maxWidth="sm"
       fullWidth
-      PaperProps={{
-        sx: {
-          borderRadius: 2,
-        }
-      }}
     >
       <DialogTitle sx={{ pb: 1 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <Typography variant="h5" component="span" sx={{ fontWeight: 'bold' }}>
-            Introducing AI Tool Finder
+          <Typography variant="h5" component="span" sx={{ fontWeight: 500, textTransform: 'lowercase' }}>
+            introducing ai tool finder
           </Typography>
-          <Chip 
-            label="BETA" 
-            color="warning" 
+          <Chip
+            label="beta"
             size="small"
-            sx={{ fontWeight: 'bold', fontSize: '0.65rem' }}
+            sx={{ backgroundColor: 'primary.light', color: 'primary.dark', fontSize: '0.75rem' }}
           />
         </Box>
       </DialogTitle>
 
       <DialogContent>
         <Typography variant="body1" paragraph sx={{ mt: 1 }}>
-          Discover the perfect AI tools for your needs with our new intelligent recommendation system!
+          Discover the perfect AI tools for your needs with our new intelligent recommendation system.
         </Typography>
 
         <Box sx={{ mb: 3 }}>
           <Box sx={{ mb: 2 }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 'bold', mb: 0.5 }}>
-              Personalized Recommendations
+            <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 0.5, textTransform: 'lowercase' }}>
+              personalized recommendations
             </Typography>
             <Typography variant="body2" color="text.secondary">
               Answer a few simple questions and get AI-powered tool suggestions tailored to your specific requirements
@@ -59,8 +52,8 @@ export default function FeatureDialog({ open, onClose }: FeatureDialogProps) {
           </Box>
 
           <Box sx={{ mb: 2 }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 'bold', mb: 0.5 }}>
-              Smart Matching Algorithm
+            <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 0.5, textTransform: 'lowercase' }}>
+              smart matching algorithm
             </Typography>
             <Typography variant="body2" color="text.secondary">
               Our algorithm analyzes your purpose, experience level, budget, and preferences to find the best matches
@@ -68,8 +61,8 @@ export default function FeatureDialog({ open, onClose }: FeatureDialogProps) {
           </Box>
 
           <Box>
-            <Typography variant="subtitle2" sx={{ fontWeight: 'bold', mb: 0.5 }}>
-              Powered by Groq AI
+            <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 0.5, textTransform: 'lowercase' }}>
+              powered by groq ai
             </Typography>
             <Typography variant="body2" color="text.secondary">
               Get intelligent insights and explanations for each recommendation
@@ -77,33 +70,32 @@ export default function FeatureDialog({ open, onClose }: FeatureDialogProps) {
           </Box>
         </Box>
 
-        <Box 
-          sx={{ 
-            bgcolor: 'primary.light', 
-            color: 'primary.contrastText',
-            p: 2, 
-            borderRadius: 1,
-            textAlign: 'center'
+        <Box
+          sx={{
+            bgcolor: 'primary.light',
+            color: 'primary.dark',
+            p: 2,
+            borderRadius: 4,
           }}
         >
-          <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-            Save time and find the right tools faster!
+          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+            Save time and find the right tools faster.
           </Typography>
         </Box>
       </DialogContent>
 
       <DialogActions sx={{ px: 3, pb: 3 }}>
         <Button onClick={onClose} variant="outlined">
-          Maybe Later
+          maybe later
         </Button>
-        <Button 
+        <Button
           component={Link}
           href="/tools/finder"
           variant="contained"
           size="large"
           onClick={onClose}
         >
-          Try It Now
+          try it now
         </Button>
       </DialogActions>
     </Dialog>

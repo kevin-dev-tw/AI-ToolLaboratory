@@ -160,19 +160,12 @@ export default function ResultsStep({ preferences, onReset, loading, setLoading 
     }
   };
 
-  const getScoreColor = (score: number) => {
-    if (score >= 80) return 'success';
-    if (score >= 60) return 'primary';
-    if (score >= 40) return 'warning';
-    return 'default';
-  };
-
   if (loading) {
     return (
       <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 8 }}>
         <CircularProgress size={60} sx={{ mb: 3 }} />
         <Typography variant="h6" color="text.secondary">
-          Analyzing your preferences...
+          Analyzing your preferences…
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
           Finding the perfect AI tools for you
@@ -183,12 +176,12 @@ export default function ResultsStep({ preferences, onReset, loading, setLoading 
 
   if (error) {
     return (
-      <Box sx={{ textAlign: 'center', py: 4 }}>
+      <Box sx={{ py: 4 }}>
         <Alert severity="error" sx={{ mb: 3 }}>
           {error}
         </Alert>
         <Button variant="contained" onClick={generateRecommendations}>
-          Try Again
+          try again
         </Button>
       </Box>
     );
@@ -196,18 +189,21 @@ export default function ResultsStep({ preferences, onReset, loading, setLoading 
 
   return (
     <Box>
-      <Typography variant="h5" component="h2" gutterBottom align="center" sx={{ mb: 1 }}>
-        🎉 Your Personalized Recommendations
+      <Typography variant="h5" component="h2" gutterBottom sx={{ mb: 1, textTransform: 'lowercase' }}>
+        your personalized recommendations
       </Typography>
 
-      <Typography variant="body2" color="text.secondary" align="center" sx={{ mb: 4 }}>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 4 }}>
         Based on your preferences, here are the top {recommendations.length} AI tools for you
       </Typography>
 
       {aiInsights && (
-        <Alert severity="info" icon="🤖" sx={{ mb: 4 }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 'bold', mb: 1 }}>
-            AI Insights
+        <Box sx={{ mb: 4, p: 3, bgcolor: 'primary.light', borderRadius: 4 }}>
+          <Typography
+            variant="subtitle2"
+            sx={{ fontWeight: 500, mb: 1, textTransform: 'lowercase', color: 'primary.dark' }}
+          >
+            ai insights
           </Typography>
           <Box 
             sx={{ 
@@ -236,7 +232,7 @@ export default function ResultsStep({ preferences, onReset, loading, setLoading 
           >
             <ReactMarkdown>{aiInsights}</ReactMarkdown>
           </Box>
-        </Alert>
+        </Box>
       )}
 
       <Box sx={{ mb: 4 }}>
@@ -245,25 +241,25 @@ export default function ResultsStep({ preferences, onReset, loading, setLoading 
             key={tool.id}
             sx={{
               mb: 2,
-              border: index === 0 ? 2 : 1,
-              borderColor: index === 0 ? `${getScoreColor(tool.score)}.main` : 'divider',
+              border: '1.5px solid',
+              borderColor: index === 0 ? 'primary.main' : 'transparent',
               position: 'relative',
             }}
           >
             {index === 0 && (
               <Chip
-                label="Best Match"
-                color={getScoreColor(tool.score)}
+                label="best match"
                 size="small"
                 sx={{
                   position: 'absolute',
                   top: 16,
                   right: 16,
-                  fontWeight: 'bold',
+                  backgroundColor: 'primary.light',
+                  color: 'primary.dark',
                 }}
               />
             )}
-            
+
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                 <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
@@ -276,23 +272,8 @@ export default function ResultsStep({ preferences, onReset, loading, setLoading 
               </Typography>
 
               <Box sx={{ mb: 2 }}>
-                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.5 }}>
-                  Why we recommend this:
-                </Typography>
-                {tool.matchReasons.map((reason, idx) => (
-                  <Chip
-                    key={idx}
-                    label={reason}
-                    size="small"
-                    variant="outlined"
-                    sx={{ mr: 0.5, mb: 0.5 }}
-                  />
-                ))}
-              </Box>
-
-              <Box sx={{ mb: 2 }}>
-                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.5 }}>
-                  Why we recommend this:
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.5, textTransform: 'lowercase' }}>
+                  why we recommend this:
                 </Typography>
                 {tool.matchReasons.map((reason, idx) => (
                   <Chip
@@ -306,14 +287,14 @@ export default function ResultsStep({ preferences, onReset, loading, setLoading 
               </Box>
 
               <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
-                <Chip label={tool.pricing} size="small" color="primary" variant="outlined" />
+                <Chip label={tool.pricing} size="small" variant="outlined" />
                 {tool.category.slice(0, 2).map((cat) => (
                   <Chip key={cat} label={cat} size="small" variant="outlined" />
                 ))}
                 <Chip
-                  label={`${Math.round(tool.score)}% Match`}
-                  color={getScoreColor(tool.score)}
+                  label={`${Math.round(tool.score)}% match`}
                   size="small"
+                  sx={{ backgroundColor: 'primary.light', color: 'primary.dark' }}
                 />
               </Box>
             </CardContent>
@@ -326,9 +307,9 @@ export default function ResultsStep({ preferences, onReset, loading, setLoading 
                   target="_blank"
                   rel="noopener noreferrer"
                   size="small"
-                  variant="contained"
+                  variant="outlined"
                 >
-                  Visit Website
+                  visit website
                 </Button>
               )}
             </CardActions>
@@ -336,12 +317,12 @@ export default function ResultsStep({ preferences, onReset, loading, setLoading 
         ))}
       </Box>
 
-      <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
         <Button onClick={onReset} variant="outlined" size="large">
-          Start Over
+          start over
         </Button>
         <Button component={Link} href="/" variant="contained" size="large">
-          Browse All Tools
+          browse all tools
         </Button>
       </Box>
     </Box>

@@ -2,7 +2,6 @@ import { notFound } from 'next/navigation';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
 import Chip from '@mui/material/Chip';
 import Divider from '@mui/material/Divider';
 import Link from 'next/link';
@@ -507,22 +506,25 @@ export default function ArticlePage({ params }: ArticlePageProps) {
   return (
     <>
       <Header showSearch={false} />
-      <Container maxWidth="md" sx={{ py: { xs: 4, md: 8 }, px: { xs: 2, sm: 3 } }}>
+      <Container maxWidth={false} disableGutters sx={{ maxWidth: 'var(--container)', mx: 'auto', px: 'var(--gutter)', py: { xs: 4, md: 8 } }}>
         <Button
           component={Link}
           href="/news"
           startIcon={<ArrowBackIcon />}
           sx={{ mb: 3 }}
         >
-          Back to News
+          back to news
         </Button>
 
-        <Paper sx={{ p: { xs: 3, md: 6 }, overflow: 'hidden' }}>
+        <Box sx={{ maxWidth: '65ch', overflow: 'hidden' }}>
           <Box sx={{ mb: 3 }}>
-            <Chip label={article.category} color="primary" sx={{ mb: 2 }} />
+            <Chip
+              label={article.category}
+              sx={{ mb: 2, backgroundColor: 'primary.light', color: 'primary.dark' }}
+            />
           </Box>
 
-          <Typography variant="h3" component="h1" gutterBottom>
+          <Typography variant="h1" component="h1" gutterBottom sx={{ fontSize: { xs: '2.25rem', md: '3.5rem' } }}>
             {article.title}
           </Typography>
 
@@ -535,118 +537,117 @@ export default function ArticlePage({ params }: ArticlePageProps) {
           <Box
             component="div"
             dangerouslySetInnerHTML={{ __html: article.content }}
-            sx={{ 
-              '& h2': { 
-                mt: 4, 
-                mb: 2, 
-                color: 'primary.main', 
-                fontSize: { xs: '1.25rem', sm: '1.5rem' }, 
-                fontWeight: 600,
+            sx={{
+              '& h2': {
+                mt: 4,
+                mb: 2,
+                color: 'text.primary',
+                fontSize: { xs: '1.25rem', sm: '1.5rem' },
+                fontWeight: 500,
+                fontFamily: 'var(--font-outfit), "Outfit", sans-serif',
+                textTransform: 'lowercase',
                 lineHeight: 1.3
               },
-              '& h3': { 
-                mt: 3, 
-                mb: 2, 
-                color: 'text.primary', 
-                fontSize: { xs: '1.1rem', sm: '1.25rem' }, 
+              '& h3': {
+                mt: 3,
+                mb: 2,
+                color: 'text.primary',
+                fontSize: { xs: '1.1rem', sm: '1.25rem' },
                 fontWeight: 500,
+                fontFamily: 'var(--font-outfit), "Outfit", sans-serif',
                 lineHeight: 1.4
               },
-              '& p': { 
-                mb: 2, 
-                lineHeight: 1.8, 
-                fontSize: { xs: '0.95rem', sm: '1rem' },
-                textAlign: 'justify'
+              '& p': {
+                mb: 2,
+                lineHeight: 1.8,
+                fontSize: { xs: '0.95rem', sm: '1rem' }
               },
-              '& ul': { 
-                pl: 3, 
-                mb: 2, 
+              '& ul': {
+                pl: 3,
+                mb: 2,
                 listStyleType: 'disc',
                 '& li': { mb: 1 }
               },
-              '& ol': { 
-                pl: 3, 
-                mb: 2, 
+              '& ol': {
+                pl: 3,
+                mb: 2,
                 listStyleType: 'decimal',
                 '& li': { mb: 1 }
               },
-              '& li': { 
-                mb: 1, 
+              '& li': {
+                mb: 1,
                 fontSize: { xs: '0.95rem', sm: '1rem' },
                 lineHeight: 1.6
               },
-              '& strong': { 
+              '& strong': {
                 fontWeight: 600,
                 color: 'text.primary'
               },
-              '& em': { 
+              '& em': {
                 fontStyle: 'italic',
                 color: 'text.secondary'
               },
-              '& table': { 
-                width: '100%', 
-                mb: 2, 
-                borderCollapse: 'collapse', 
+              '& table': {
+                width: '100%',
+                mb: 2,
+                borderCollapse: 'collapse',
                 fontSize: { xs: '0.8rem', sm: '0.9rem' },
                 overflowX: 'auto',
                 display: 'block'
               },
-              '& th': { 
-                p: 2, 
-                bgcolor: 'grey.100', 
-                border: '1px solid', 
-                borderColor: 'divider', 
-                fontWeight: 600,
+              '& th': {
+                p: 2,
+                bgcolor: 'grey.200',
+                borderBottom: '1px solid',
+                borderColor: 'divider',
+                fontWeight: 500,
                 textAlign: 'left'
               },
-              '& td': { 
-                p: 2, 
-                border: '1px solid', 
+              '& td': {
+                p: 2,
+                borderBottom: '1px solid',
                 borderColor: 'divider',
                 textAlign: 'left'
               },
-              '& tr': { 
-                '&:nth-child(even)': { bgcolor: 'grey.50' }
-              },
-              '& blockquote': { 
-                borderLeft: '4px solid',
+              '& blockquote': {
+                borderLeft: '2px solid',
                 borderColor: 'primary.main',
                 pl: 3,
                 py: 2,
                 mb: 2,
                 fontStyle: 'italic',
-                bgcolor: 'grey.50',
+                bgcolor: 'grey.200',
                 borderRadius: 1
               },
-              '& code': { 
+              '& code': {
                 bgcolor: 'grey.200',
                 px: 1,
                 py: 0.5,
                 borderRadius: 0.5,
                 fontSize: '0.9rem',
-                fontFamily: 'monospace'
+                fontFamily: 'var(--font-mono)'
               },
-              '& pre': { 
+              '& pre': {
                 bgcolor: 'grey.900',
-                color: 'white',
+                color: 'grey.50',
                 p: 2,
                 borderRadius: 1,
                 overflowX: 'auto',
                 fontSize: '0.85rem',
-                '& code': { 
+                '& code': {
                   bgcolor: 'transparent',
                   color: 'inherit',
                   p: 0,
                   py: 0
                 }
               },
-              '& hr': { 
+              '& hr': {
                 border: 'none',
                 borderTop: '1px solid',
                 borderColor: 'divider',
                 my: 3
               },
-              '& a': { 
+              '& a': {
                 color: 'primary.main',
                 textDecoration: 'none',
                 '&:hover': { textDecoration: 'underline' }
@@ -665,12 +666,12 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                 startIcon={<ArrowBackIcon />}
                 variant="outlined"
               >
-                Previous
+                previous
               </Button>
             )}
-            
+
             <Box sx={{ flex: 1 }} />
-            
+
             {nextArticle && (
               <Button
                 component={Link}
@@ -678,14 +679,14 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                 endIcon={<ArrowForwardIcon />}
                 variant="outlined"
               >
-                Next
+                next
               </Button>
             )}
           </Box>
 
-          <Box sx={{ mt: 4, p: 3, bgcolor: 'grey.50', borderRadius: 2, textAlign: 'center' }}>
-            <Typography variant="h6" gutterBottom>
-              Explore More AI Tools
+          <Box sx={{ mt: 6, p: { xs: 3, md: 5 }, bgcolor: 'grey.200', borderRadius: 4 }}>
+            <Typography variant="h6" gutterBottom sx={{ textTransform: 'lowercase' }}>
+              explore more ai tools
             </Typography>
             <Typography variant="body2" paragraph>
               Discover other AI assistants and tools in our comprehensive directory.
@@ -696,10 +697,10 @@ export default function ArticlePage({ params }: ArticlePageProps) {
               variant="contained"
               size="large"
             >
-              Browse AI Tools
+              browse ai tools
             </Button>
           </Box>
-        </Paper>
+        </Box>
       </Container>
     </>
   );

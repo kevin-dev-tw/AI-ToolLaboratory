@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Stepper from '@mui/material/Stepper';
@@ -64,26 +63,26 @@ export default function ToolFinderPage() {
   return (
     <>
       <Header showSearch={false} />
-      <Container maxWidth="md" sx={{ py: { xs: 4, md: 8 }, px: { xs: 2, sm: 3 } }}>
-        <Paper sx={{ p: { xs: 3, md: 6 }, overflow: 'hidden' }}>
-          <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: 1, mb: 2 }}>
-            <Typography variant="h3" component="h1">
-              AI Tool Finder
+      <Container maxWidth={false} disableGutters sx={{ maxWidth: 'var(--container)', mx: 'auto', px: 'var(--gutter)', py: { xs: 4, md: 8 } }}>
+        <Box sx={{ maxWidth: 720, mx: 'auto' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+            <Typography variant="h1" component="h1" sx={{ fontSize: { xs: '2.5rem', md: '3.75rem' } }}>
+              ai tool finder
             </Typography>
-            <Chip 
-              label="BETA" 
-              color="warning" 
+            <Chip
+              label="beta"
               size="small"
-              sx={{ 
-                fontWeight: 'bold',
-                fontSize: '0.65rem',
-                height: '20px',
+              sx={{
+                backgroundColor: 'primary.light',
+                color: 'primary.dark',
+                fontSize: '0.75rem',
+                height: '24px',
                 mt: 0.5,
               }}
             />
           </Box>
-          
-          <Typography variant="body1" paragraph align="center" color="text.secondary" sx={{ mb: 4 }}>
+
+          <Typography variant="body1" paragraph color="text.secondary" sx={{ mb: 4 }}>
             Answer a few questions and get personalized AI tool recommendations powered by Groq AI
           </Typography>
 
@@ -110,12 +109,11 @@ export default function ToolFinderPage() {
             }}
           >
             <Typography variant="body2" color="text.secondary">
-              Step {activeStep + 1} of {steps.length}
+              step {activeStep + 1} of {steps.length}
             </Typography>
-            <Box sx={{ 
-              display: 'flex', 
-              gap: 1, 
-              justifyContent: 'center',
+            <Box sx={{
+              display: 'flex',
+              gap: 1,
               mt: 1
             }}>
               {steps.map((_, index) => (
@@ -125,7 +123,7 @@ export default function ToolFinderPage() {
                     width: 8,
                     height: 8,
                     borderRadius: '50%',
-                    bgcolor: index === activeStep ? 'primary.main' : 'grey.300',
+                    bgcolor: index === activeStep ? 'primary.main' : 'divider',
                   }}
                 />
               ))}
@@ -215,7 +213,7 @@ export default function ToolFinderPage() {
               />
             )}
           </Box>
-        </Paper>
+        </Box>
       </Container>
     </>
   );

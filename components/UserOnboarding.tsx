@@ -100,11 +100,11 @@ export default function UserOnboarding({ onComplete, onSkip }: UserOnboardingPro
       case 1:
         return (
           <Box>
-            <Typography variant="h5" sx={{ mb: 3, fontWeight: 'bold' }}>
-              Welcome to CURIUSAI! 🎯
+            <Typography variant="h5" sx={{ mb: 3, fontWeight: 500, textTransform: 'lowercase' }}>
+              welcome to curiusai
             </Typography>
             <Typography variant="body1" sx={{ mb: 4, color: 'text.secondary' }}>
-              Let's personalize your experience. What's your profession?
+              Let’s personalize your experience. What’s your profession?
             </Typography>
             
             <FormControl fullWidth sx={{ mb: 3 }}>
@@ -132,8 +132,8 @@ export default function UserOnboarding({ onComplete, onSkip }: UserOnboardingPro
       case 2:
         return (
           <Box>
-            <Typography variant="h5" sx={{ mb: 3, fontWeight: 'bold' }}>
-              Your Experience Level 📊
+            <Typography variant="h5" sx={{ mb: 3, fontWeight: 500, textTransform: 'lowercase' }}>
+              your experience level
             </Typography>
             <Typography variant="body1" sx={{ mb: 4, color: 'text.secondary' }}>
               How experienced are you with AI tools?
@@ -164,8 +164,8 @@ export default function UserOnboarding({ onComplete, onSkip }: UserOnboardingPro
       case 3:
         return (
           <Box>
-            <Typography variant="h5" sx={{ mb: 3, fontWeight: 'bold' }}>
-              Your Goals 🎯
+            <Typography variant="h5" sx={{ mb: 3, fontWeight: 500, textTransform: 'lowercase' }}>
+              your goals
             </Typography>
             <Typography variant="body1" sx={{ mb: 4, color: 'text.secondary' }}>
               What do you want to achieve with AI tools? (Select all that apply)
@@ -182,7 +182,7 @@ export default function UserOnboarding({ onComplete, onSkip }: UserOnboardingPro
                     mb: 1,
                     cursor: 'pointer',
                     '&:hover': {
-                      backgroundColor: 'rgba(0, 0, 0, 0.04)',
+                      backgroundColor: 'grey.200',
                       borderRadius: 1,
                       px: 1,
                       mx: -1,
@@ -224,7 +224,7 @@ export default function UserOnboarding({ onComplete, onSkip }: UserOnboardingPro
         left: 0,
         right: 0,
         bottom: 0,
-        bgcolor: 'rgba(0, 0, 0, 0.5)',
+        bgcolor: 'color-mix(in oklab, #131019 50%, transparent)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

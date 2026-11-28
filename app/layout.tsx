@@ -1,11 +1,28 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import { Outfit, Onest } from 'next/font/google';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import theme from '@/theme/theme';
 import Footer from '@/components/Footer';
 import BackToTop from '@/components/BackToTop';
+import WelcomeDialog from '@/components/WelcomeDialog';
+import './globals.css';
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  variable: '--font-outfit',
+  display: 'swap',
+});
+
+const onest = Onest({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-onest',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'CURIUSAI - Find the Best AI Tools for Developers, Designers & Marketers',
@@ -33,11 +50,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${outfit.variable} ${onest.variable}`}>
       <head>
         <meta name="google-adsense-account" content="ca-pub-7335462712833157" />
       </head>
-      <body style={{ margin: 0 }}>
+      <body>
         <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7335462712833157"
@@ -52,10 +69,10 @@ export default function RootLayout({
             </main>
             <Footer />
             <BackToTop />
+            <WelcomeDialog />
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>
     </html>
   );
 }
-

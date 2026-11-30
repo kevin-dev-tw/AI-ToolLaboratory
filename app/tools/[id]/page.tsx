@@ -1,16 +1,31 @@
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import Button from '@mui/material/Button';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
+import Grid from '@mui/material/Grid';
 import Link from 'next/link';
 import HomeIcon from '@mui/icons-material/Home';
 import LaunchIcon from '@mui/icons-material/Launch';
 import Header from '@/components/Header';
+import ToolCard from '@/components/ToolCard';
 import { tools } from '@/data/tools';
+import { getToolDetails } from '@/data/tool-details';
 import { getPricingLabel } from '@/lib/utils';
+
+const sectionTitleSx = {
+  fontFamily: 'var(--font-outfit), "Outfit", sans-serif',
+  fontWeight: 500,
+  fontSize: 'var(--text-title)',
+  textTransform: 'lowercase' as const,
+  mb: 2,
+  pb: 2,
+  borderBottom: '1px solid',
+  borderColor: 'divider',
+};
 
 interface ToolDetailPageProps {
   params: {
@@ -24,12 +39,39 @@ export async function generateStaticParams() {
   }));
 }
 
+export function generateMetadata({ params }: ToolDetailPageProps): Metadata {
+  const tool = tools.find((t) => t.id === params.id);
+  if (!tool) {
+    return {};
+  }
+  return {
+    title: `${tool.name} — review, pricing & alternatives`,
+    description: tool.description,
+  };
+}
+
 export default function ToolDetailPage({ params }: ToolDetailPageProps) {
   const tool = tools.find((t) => t.id === params.id);
 
   if (!tool) {
     notFound();
   }
+
+  const details = getToolDetails(tool.id);
+  const alternatives = tools
+    .filter((t) => t.id !== tool.id && t.category.some((c) => tool.category.includes(c)))
+    .slice(0, 3);
+  const faqJsonLd = details
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: details.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      }
+    : null;
 
   return (
     <>
@@ -70,6 +112,42 @@ export default function ToolDetailPage({ params }: ToolDetailPageProps) {
         <Typography variant="body1" paragraph sx={{ mb: 5, lineHeight: 1.7, maxWidth: '65ch' }}>
           {tool.longDescription}
         </Typography>
+
+        {details && (
+          <>
+            {/* Key Features / Who It's For */}
+            <Box sx={{ mb: 5, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: { xs: 4, md: 6 } }}>
+              <Box>
+                <Typography sx={sectionTitleSx}>key features</Typography>
+                <Box component="ul" sx={{ pl: 2.5, m: 0 }}>
+                  {details.keyFeatures.map((feature, index) => (
+                    <Typography component="li" key={index} variant="body2" sx={{ mb: 1, lineHeight: 1.6 }}>
+                      {feature}
+                    </Typography>
+                  ))}
+                </Box>
+              </Box>
+              <Box>
+                <Typography sx={sectionTitleSx}>who is it for</Typography>
+                <Box component="ul" sx={{ pl: 2.5, m: 0 }}>
+                  {details.bestFor.map((audience, index) => (
+                    <Typography component="li" key={index} variant="body2" sx={{ mb: 1, lineHeight: 1.6 }}>
+                      {audience}
+                    </Typography>
+                  ))}
+                </Box>
+              </Box>
+            </Box>
+
+            {/* Pricing Details */}
+            <Box sx={{ mb: 5 }}>
+              <Typography sx={sectionTitleSx}>pricing</Typography>
+              <Typography variant="body1" sx={{ lineHeight: 1.7, maxWidth: '65ch' }}>
+                {details.pricingDetails}
+              </Typography>
+            </Box>
+          </>
+        )}
 
         {/* Pros and Cons Section */}
         <Box sx={{ mb: 5, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: { xs: 4, md: 6 } }}>
@@ -157,7 +235,67 @@ export default function ToolDetailPage({ params }: ToolDetailPageProps) {
         >
           visit website
         </Button>
+
+        {details && (
+          <Box sx={{ mt: 6, p: { xs: 3, md: 4 }, bgcolor: 'grey.200', borderRadius: 4 }}>
+            <Typography
+              sx={{
+                fontFamily: 'var(--font-outfit), "Outfit", sans-serif',
+                fontWeight: 500,
+                fontSize: 'var(--text-title)',
+                textTransform: 'lowercase',
+                mb: 2,
+              }}
+            >
+              our verdict
+            </Typography>
+            <Typography variant="body1" sx={{ lineHeight: 1.7, maxWidth: '65ch' }}>
+              {details.verdict}
+            </Typography>
+          </Box>
+        )}
+
+        {alternatives.length > 0 && (
+          <Box sx={{ mt: 6 }}>
+            <Typography sx={sectionTitleSx}>
+              alternatives to {tool.name.toLowerCase()}
+            </Typography>
+            <Grid container spacing={3}>
+              {alternatives.map((alt) => (
+                <Grid item xs={12} md={4} key={alt.id}>
+                  <ToolCard tool={alt} />
+                </Grid>
+              ))}
+            </Grid>
+          </Box>
+        )}
+
+        {details && (
+          <Box sx={{ mt: 6 }}>
+            <Typography sx={sectionTitleSx}>faq</Typography>
+            {details.faq.map((item, index) => (
+              <Box key={index} sx={{ mb: 3 }}>
+                <Typography
+                  variant="h3"
+                  component="h3"
+                  sx={{ fontSize: '1.1rem', fontWeight: 500, mb: 1 }}
+                >
+                  {item.question}
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7, maxWidth: '65ch' }}>
+                  {item.answer}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+        )}
       </Container>
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
     </>
   );
 }

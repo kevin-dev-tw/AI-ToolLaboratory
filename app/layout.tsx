@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import localFont from 'next/font/local';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
 import { ThemeProvider } from '@mui/material/styles';
@@ -7,7 +6,6 @@ import CssBaseline from '@mui/material/CssBaseline';
 import theme from '@/theme/theme';
 import Footer from '@/components/Footer';
 import BackToTop from '@/components/BackToTop';
-import WelcomeDialog from '@/components/WelcomeDialog';
 import './globals.css';
 
 const outfit = localFont({
@@ -53,14 +51,13 @@ export default function RootLayout({
     <html lang="en" className={`${outfit.variable} ${onest.variable}`}>
       <head>
         <meta name="google-adsense-account" content="ca-pub-7335462712833157" />
-      </head>
-      <body>
-        <Script
+        <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7335462712833157"
           crossOrigin="anonymous"
-          strategy="afterInteractive"
         />
+      </head>
+      <body>
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
             <CssBaseline />
@@ -69,7 +66,6 @@ export default function RootLayout({
             </main>
             <Footer />
             <BackToTop />
-            <WelcomeDialog />
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>

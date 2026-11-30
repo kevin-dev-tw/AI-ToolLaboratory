@@ -12,6 +12,7 @@ import ToolCard from '@/components/ToolCard';
 import EnhancedFilter from '@/components/EnhancedFilter';
 import Header from '@/components/Header';
 import FeatureDialog from '@/components/FeatureDialog';
+import WelcomeDialog from '@/components/WelcomeDialog';
 import { filterToolsByCategory, searchTools } from '@/lib/utils';
 
 const stats = [
@@ -355,6 +356,7 @@ export default function HomePage() {
         open={featureDialogOpen}
         onClose={() => setFeatureDialogOpen(false)}
       />
+      <WelcomeDialog />
     </>
   );
 }
